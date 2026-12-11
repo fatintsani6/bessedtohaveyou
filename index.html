@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="description" content="Kado ulang tahun spesial untuk Daniar — Blessed to Have You." />
+  <meta name="theme-color" content="#030008" />
+  <title>Daniar — Blessed to Have You</title>
+
+  <!-- Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" />
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/effects.css" />
+
+  <style>
+    /* Critical above-fold paint */
+    html { background: #030008; }
+  </style>
+</head>
+<body>
+
+  <!-- ─── CURSOR ──────────────────────────────────────────── -->
+  <div class="cursor" aria-hidden="true"></div>
+  <div class="cursor-follower" aria-hidden="true"></div>
+
+  <!-- ─── FIXED LAYERS ────────────────────────────────────── -->
+  <canvas id="galaxy-canvas" aria-hidden="true"></canvas>
+  <canvas id="three-canvas" aria-hidden="true"></canvas>
+  <canvas id="particle-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ─── PRELOADER ───────────────────────────────────────── -->
+  <div id="preloader" role="progressbar" aria-label="Loading experience">
+    <div class="preloader__bg"></div>
+    <div class="preloader__rings">
+      <div class="preloader__ring-outer"></div>
+      <div class="preloader__ring-mid"></div>
+    </div>
+
+    <div class="preloader__content">
+      <span class="preloader__heart">♡</span>
+      <div class="preloader__ring" aria-hidden="true"></div>
+      <p class="preloader__quote"></p>
+      <div>
+        <div class="preloader__bar">
+          <div class="preloader__bar-fill"></div>
+        </div>
+        <span class="preloader__percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── NAVIGATION ──────────────────────────────────────── -->
+  <nav class="nav" aria-label="Main navigation">
+    <a href="#hero" class="nav__logo">Daniar.</a>
+    <ul class="nav__links" role="list">
+      <li><a href="#timeline" class="hover-line">Story</a></li>
+      <li><a href="#gallery" class="hover-line">Gallery</a></li>
+      <li><a href="#love-letter" class="hover-line">Letter</a></li>
+      <li><a href="#finale" class="hover-line">Ending</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── NAV DOTS ─────────────────────────────────────────── -->
+  <nav class="nav-dots" aria-label="Section navigation"></nav>
+
+  <!-- ─── AUDIO PLAYER (injected by audio-system.js) ──────── -->
+
+  <!-- ════════════════════════════════════════════════════════
+       MAIN EXPERIENCE
+       ════════════════════════════════════════════════════════ -->
+  <main>
+
+    <!-- ─── HERO ──────────────────────────────────────────── -->
+    <section class="hero" id="hero" data-scene="hero">
+      <div class="hero__particles" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="hero__badge">
+          <span>Happy Birthday, my bibubb ♡</span>
+        </div>
+
+        <h1 class="hero__headline t-hero glow-text">
+          <span class="line">Today is about</span>
+          <span class="line"><em>you, Daniar.</em></span>
+        </h1>
+
+        <p class="hero__sub">
+          You're the best part of my story.
+          Even from different places, my heart is always celebrating you.
+        </p>
+
+        <div class="hero__cta">
+          <a href="#timeline" class="btn btn-primary" data-magnetic>
+            Mulai Cerita
+          </a>
+          <a href="#love-letter" class="btn btn-ghost" data-magnetic>
+            Baca Surat
+          </a>
+        </div>
+      </div>
+
+      <div class="hero__scroll-hint" aria-hidden="true">
+        <span>scroll</span>
+        <div class="hero__scroll-arrow"></div>
+      </div>
+
+      <!-- Decorative orbs -->
+      <div class="orb-decoration orb-violet" style="width:600px;height:600px;top:-20%;right:-15%;opacity:0.5;"></div>
+      <div class="orb-decoration orb-pink" style="width:400px;height:400px;bottom:-10%;left:-8%;opacity:0.4;"></div>
+    </section>
+
+    <!-- ─── TIMELINE ──────────────────────────────────────── -->
+    <section class="timeline" id="timeline" data-scene="timeline">
+      <div class="section-number" aria-hidden="true">01</div>
+      <div class="container">
+        <header class="section-header">
+          <p class="t-label section-header__eyebrow" data-reveal="fade-up">
+            Untuk hari istimewamu
+          </p>
+          <div class="section-divider"></div>
+          <h2 class="t-section-title section-header__title" data-reveal="fade-up">
+            Our Story<br /><em style="font-style:italic;color:var(--clr-pink-soft);">From the Heart</em>
+          </h2>
+          <p class="section-header__desc t-body" data-reveal="fade-up">
+            Walaupun jarak masih menjadi bagian dari cerita kita,
+            setiap rasa rindu dan momen bersama selalu membuat kita terasa lebih dekat.
+          </p>
+        </header>
+
+        <div class="timeline__inner">
+          <div class="timeline__glow-line" aria-hidden="true"></div>
+          <div class="timeline__items"></div>
+          <!-- Items injected by JS -->
+        </div>
+      </div>
+
+      <div class="orb-decoration orb-blue" style="width:500px;height:500px;top:30%;left:-10%;opacity:0.3;"></div>
+    </section>
+
+    <!-- ─── GALLERY ───────────────────────────────────────── -->
+    <section class="gallery" id="gallery" data-scene="gallery">
+      <div class="section-number" aria-hidden="true">02</div>
+      <div class="container">
+        <header class="section-header">
+          <p class="t-label section-header__eyebrow" data-reveal="fade-up">
+            My favorite person
+          </p>
+          <div class="section-divider"></div>
+          <h2 class="t-section-title section-header__title" data-reveal="fade-up">
+            Every memory<br /><em style="font-style:italic;color:var(--clr-violet-soft);">is about you</em>
+          </h2>
+          <p class="section-header__desc t-body" data-reveal="fade-up">
+            Setiap foto menyimpan alasan kenapa aku bersyukur memilikimu.
+            Semoga semuanya menjadi pengingat betapa istimewanya dirimu, Daniar.
+          </p>
+        </header>
+
+        <div class="gallery__grid" role="list">
+
+          <!-- ─── FOTO 1 ── ganti src dengan path foto kamu ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img1.jpeg" alt="foto 1" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Cara kamu bersinar tanpa berusaha adalah hal paling indah yang pernah aku lihat.</span>
+                <span class="gallery__caption-tag">#myfavorite</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 2 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img2.jpeg" alt="foto 2" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Keindahan yang tenang, hangat, dan selalu berhasil membuatku tersenyum.</span>
+                <span class="gallery__caption-tag">#alwaysyou</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 3 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img3.jpeg" alt="foto 3" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Tawamu adalah salah satu suara yang paling ingin selalu kudengar.</span>
+                <span class="gallery__caption-tag">#mylittlejoy</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 4 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img4.jpeg" alt="foto 4" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Aku mengenal setiap versi dirimu, dan selalu memilihmu.</span>
+                <span class="gallery__caption-tag">#cherished</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 5 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img5.jpeg" alt="foto 5" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Di mana pun langit kita berada, kamu tetap paling berharga bagiku.</span>
+                <span class="gallery__caption-tag">#sameheart</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- ─── FOTO 6 ── -->
+          <div class="gallery__card" data-reveal="fade-up">
+            <div class="gallery__card-inner">
+              <img class="gallery__photo" src="assets/images/img6.jpeg" alt="foto 6" loading="lazy" />
+              <div class="gallery__caption">
+                <span class="gallery__caption-text">Bersamamu membuat hal-hal biasa terasa layak untuk diingat selamanya.</span>
+                <span class="gallery__caption-tag">#alwayslove</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+        <div style="text-align:center;margin-top:clamp(40px,6vw,72px);">
+          <p class="t-quote" data-reveal="scale" style="max-width:600px;margin:0 auto;color:var(--clr-white-40);">
+            "Daniar is not just a memory. Daniar is the reason I cherish every moment."
+          </p>
+        </div>
+      </div>
+
+      <div class="orb-decoration orb-pink" style="width:600px;height:600px;bottom:-10%;right:-10%;opacity:0.35;"></div>
+    </section>
+
+    <!-- ─── LOVE LETTER ───────────────────────────────────── -->
+    <section class="love-letter" id="love-letter" data-scene="love-letter">
+      <div class="section-number" aria-hidden="true">03</div>
+      <div class="letter__spotlight" aria-hidden="true"></div>
+
+      <div class="love-letter__inner">
+        <header class="section-header">
+          <p class="t-label section-header__eyebrow" data-reveal="fade-up">
+            A birthday letter for Daniar
+          </p>
+          <div class="section-divider"></div>
+          <h2 class="t-section-title section-header__title" data-reveal="fade-up">
+            Words I want you<br /><em style="font-style:italic;color:var(--clr-pink-soft);">to always remember</em>
+          </h2>
+        </header>
+
+        <div class="love-letter__paper glass-card">
+          <span class="letter__salutation">To my dearest Daniar, my "Best Part." ♡</span>
+
+          <div class="letter__body">
+            <p>
+              Happy birthday, my bibubb.
+              Another year of your life, and I wish more than anything that I could be there to celebrate it with you.
+              I wish I could wake you up with a kiss, hold you close, bring you your favorite flowers,
+              and tell you all of this while looking into your eyes.
+            </p>
+
+            <p>
+              This little gift is for you, so that even while we're apart, you can feel a little closer to me.
+              Sometimes I wonder what life would be like if distance wasn't part of our story.
+              No more counting down the days, no more goodnight calls when all we really want is to fall asleep next to each other.
+            </p>
+
+            <p>
+              I miss the simple things we get to do when we're together:
+              going out for food, taking random walks, talking about absolutely nothing,
+              or just sitting next to each other without needing to do anything special.
+              I miss you in ways that are sometimes difficult to explain,
+              and somehow every little thing reminds me of how lucky I am to have you.
+              <strong>If life is a movie, oh you're the best part.</strong>
+            </p>
+
+            <p>
+              Today is about you, Daniar. I'm proud of how far you've come,
+              everything you've been working towards, and the person you're becoming.
+              I hope you never stop going after the things you want.
+              I hope you experience new things, meet wonderful people, discover places you've always wanted to visit,
+              and find happiness in even the smallest parts of everyday life.
+            </p>
+
+            <p>
+              Whenever things get overwhelming, remember that you always have someone cheering for you from far away—
+              someone genuinely happy to hear about your achievements, your random stories, your good days,
+              and even the days when nothing seems to go right.
+              <strong>Through drought and famine, natural disasters, my baby has been around for me.</strong>
+            </p>
+
+            <p>
+              I don't know exactly what the future holds for us, but I'd love to keep making memories with you:
+              more pictures, more random conversations, more little adventures,
+              and hopefully many more moments where I get to be right next to you.
+            </p>
+
+            <p>
+              Someday, I hope we won't have to say "I wish you were here" anymore.
+              Someday, birthdays will mean waking up in the same place,
+              celebrating together, and spending the entire day without thinking about when we'll meet again.
+              Until that day comes, I'll keep choosing you, loving you, and looking forward to every next time.
+            </p>
+
+            <p>
+              Thank you for being you. Thank you for the laughs, the conversations,
+              and for making even the ordinary days a little better.
+              I hope this new chapter brings you everything you've been wishing for.
+              Stay happy, stay healthy, keep being yourself, and never forget how special you are.
+            </p>
+
+            <p>
+              <strong>A little more patience, a little more waiting, and hopefully, one day, no more long-distance goodbyes.</strong>
+            </p>
+          </div>
+
+          <span class="letter__sign">— yours, with love. ♡</span>
+        </div>
+      </div>
+
+      <div class="orb-decoration orb-violet" style="width:700px;height:700px;top:-20%;left:-15%;opacity:0.25;"></div>
+    </section>
+
+    <!-- ─── FINALE ────────────────────────────────────────── -->
+    <section class="finale" id="finale" data-scene="finale">
+      <div class="finale__bg-glow" aria-hidden="true"></div>
+
+      <div class="finale__inner">
+        <span class="finale__heart" aria-hidden="true">♡</span>
+        <h2 class="finale__quote t-hero glow-text">
+          Different places,<br />same sky,<br /><em>one heart.</em>
+        </h2>
+        <p class="finale__sub t-label" style="margin-top:40px;">
+          Happy Birthday, Daniar ♡
+        </p>
+
+        <div style="margin-top:60px;">
+          <a href="#hero" class="btn btn-primary pulse-glow" data-magnetic>
+            Kembali ke Awal ♡
+          </a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ─── FOOTER ────────────────────────────────────────────── -->
+  <footer>
+    <p>made with love for Daniar &nbsp;·&nbsp; Blessed to Have You ♡</p>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════════════════════════════ -->
+
+  <!-- CDN Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/CustomEase.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+
+  <!-- Core -->
+  <script src="js/core/config.js"></script>
+  <script src="js/core/state.js"></script>
+  <script src="js/core/app-controller.js"></script>
+
+  <!-- Systems -->
+  <script src="js/systems/performance.js"></script>
+  <script src="js/systems/galaxy-background.js"></script>
+  <script src="js/systems/three-background.js"></script>
+  <script src="js/systems/preloader.js"></script>
+  <script src="js/systems/audio-system.js"></script>
+
+  <!-- Engine -->
+  <script src="js/engine/animation-engine.js"></script>
+  <script src="js/engine/scene-manager.js"></script>
+  <script src="js/engine/interaction-engine.js"></script>
+
+  <!-- Main -->
+  <script src="js/main/script.js"></script>
+
+</body>
+</html>
