@@ -65,7 +65,7 @@ const CONFIG = {
 
   // ─── QUOTES ───────────────────────────────────────────────────────
   loadingQuotes: [
-    "Happy birthday, Daniar...",
+    "Happy birthday, Hapsy...",
     "Different places, same sky.",
     "You're the best part of my story.",
     "Through every season, I'll keep choosing you.",
@@ -101,7 +101,7 @@ const CONFIG = {
     },
     {
       date: "Today",
-      title: "Happy Birthday, Daniar",
+      title: "Happy Birthday, Hapsy",
       quote: "One more year of you, and I hope this new chapter brings you every happiness you deserve.",
       icon: "♡",
     },
